@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Interactive Quiz 💖</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(to bottom right, #ffe6f0, #ffd9ec);
+  overflow-x: hidden;
+  text-align: center;
+}
+h1 { margin-top: 50px; color: #ff4d88; font-size: 3em; }
+#quiz, #result { margin-top: 50px; }
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  margin: 15px;
+  cursor: pointer;
+  border-radius: 10px;
+  border: none;
+  transition: all 0.3s;
+}
+button:hover { transform: scale(1.1); }
+.yes { background-color: #ff4d88; color: white; }
+.no { background-color: #aaa; color: white; }
+.sticker {
+  width: 50px;
+  margin: 5px;
+  animation: float 3s infinite ease-in-out alternate;
+}
+@keyframes float {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-20px); }
+}
+.heart {
+  position: fixed;
+  font-size: 30px;
+  color: #ff4d88;
+  animation: heartFall linear infinite;
+}
+@keyframes heartFall {
+  0% { top: -50px; left: 0; opacity: 1; }
+  100% { top: 100vh; opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<h1>💖 Will You Be My Valentine? 💖</h1>
+
+<div id="quiz">
+  <h2>سؤال 1: هل تحب المفاجآت؟</h2>
+  <button class="yes" onclick="answer(1,'yes')">نعم 💖</button>
+  <button class="no" onclick="answer(1,'no')">لا 😢</button>
+</div>
+
+<div id="result" style="display:none;">
+  <h2 id="resultText"></h2>
+  <div id="stickers"></div>
+</div>
+
+<script>
+let score = 0;
+let currentQ = 1;
+const questions = [
+  "سؤال 1: هل تحب المفاجآت؟",
+  "سؤال 2: هل تحب الحلويات؟",
+  "سؤال 3: هل تعشق القلوب؟",
+  "سؤال 4: هل تحب الرسائل الرومانسية؟",
+  "سؤال 5: هل تريد أن تكون معي؟"
+];
+
+function answer(q, choice) {
+  if(choice==='yes') score++;
+  currentQ++;
+  if(currentQ > questions.length){
+    showResult();
+  } else {
+    document.getElementById('quiz').innerHTML = `
+      <h2>${questions[currentQ-1]}</h2>
+      <button class="yes" onclick="answer(${currentQ},'yes')">نعم 💖</button>
+      <button class="no" onclick="answer(${currentQ},'no')">لا 😢</button>
+    `;
+  }
+}
+
+function showResult(){
+  document.getElementById('quiz').style.display='none';
+  const resultDiv = document.getElementById('result');
+  const resultText = document.getElementById('resultText');
+  const stickersDiv = document.getElementById('stickers');
+
+  if(score >=4){
+    resultText.innerText="Yay! 💖 أنت مثالي/ة لي!";
+  } else if(score >=2){
+    resultText.innerText="💗 نحن بحاجة إلى مزيد من الوقت!";
+  } else {
+    resultText.innerText="😢 ربما ليس الوقت مناسبًا بعد!";
+  }
+
+  // إضافة ملصقات
+  for(let i=0;i<5;i++){
+    const img=document.createElement('img');
+    img.src="https://i.postimg.cc/8Pp0Qfkr/love-sticker.png";
+    img.className='sticker';
+    stickersDiv.appendChild(img);
+  }
+
+  // قلوب متساقطة
+  for(let i=0;i<20;i++){
+    const heart=document.createElement('div');
+    heart.className='heart';
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.animationDuration=(3+Math.random()*5)+'s';
+    heart.innerText='💖';
+    document.body.appendChild(heart);
+  }
+
+  resultDiv.style.display='block';
+}
+</script>
+
+</body>
+</html>
